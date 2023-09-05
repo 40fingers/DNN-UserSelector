@@ -1,6 +1,6 @@
 ﻿<dotnetnuke type="Package" version="5.0">
-  <packages><package name="40Fingers.UserSelector" type="Module" version="03.00.02">
-  <friendlyName>40Fingers UserSelector</friendlyName>
+  <packages><package name="40Fingers.Impersonator" type="Module" version="03.00.02">
+  <friendlyName>40Fingers Impersonator</friendlyName>
     <description>
       <![CDATA[
 		<h2>40FINGERS DotNetNuke Module:</h2>
@@ -29,18 +29,18 @@
     <components>
     <component type="Module">
       <desktopModule>
-        <moduleName>40Fingers.UserSelector</moduleName>
-        <foldername>40Fingers/UserSelector</foldername>
+        <moduleName>40Fingers.Impersonator</moduleName>
+        <foldername>40Fingers/Impersonator</foldername>
         <businessControllerClass />
         <supportedFeatures />
         <moduleDefinitions>
           <moduleDefinition>
-            <friendlyName>40Fingers UserSelector</friendlyName>
+            <friendlyName>40Fingers Impersonator</friendlyName>
             <defaultCacheTime>0</defaultCacheTime>
             <moduleControls>
               <moduleControl>
                 <controlKey />
-                <controlSrc>DesktopModules/40Fingers/UserSelector/View.ascx</controlSrc>
+                <controlSrc>DesktopModules/40Fingers/Impersonator/View.ascx</controlSrc>
                 <supportsPartialRendering>False</supportsPartialRendering>
                 <controlTitle />
                 <controlType>View</controlType>
@@ -50,7 +50,7 @@
               </moduleControl>
               <moduleControl>
                 <controlKey>Edit</controlKey>
-                <controlSrc>DesktopModules/40Fingers/UserSelector/Edit.ascx</controlSrc>
+                <controlSrc>DesktopModules/40Fingers/Impersonator/Edit.ascx</controlSrc>
                 <supportsPartialRendering>False</supportsPartialRendering>
                 <controlTitle>Change</controlTitle>
                 <controlType>Edit</controlType>
@@ -59,9 +59,9 @@
               </moduleControl>
               <moduleControl>
                 <controlKey>Settings</controlKey>
-                <controlSrc>DesktopModules/40Fingers/UserSelector/Settings.ascx</controlSrc>
+                <controlSrc>DesktopModules/40Fingers/Impersonator/Settings.ascx</controlSrc>
                 <supportsPartialRendering>True</supportsPartialRendering>
-                <controlTitle>UserSelector Settings</controlTitle>
+                <controlTitle>Impersonator Settings</controlTitle>
                 <controlType>Admin</controlType>
                 <iconFile />
                 <helpUrl />
@@ -75,13 +75,13 @@
       <assemblies>
         <basePath>bin</basePath>
         <assembly>
-          <name>40Fingers.DNN.Modules.UserSelector.dll</name>
+          <name>40Fingers.DNN.Modules.Impersonator.dll</name>
         </assembly>
       </assemblies>
     </component>
     <component type="ResourceFile">
       <resourceFiles>
-        <basePath>DesktopModules/40Fingers/UserSelector</basePath>
+        <basePath>DesktopModules/40Fingers/Impersonator</basePath>
         <resourceFile>
           <name>Resources.zip</name>
         </resourceFile>

@@ -6,7 +6,7 @@ using DotNetNuke.Common.Utilities;
 using DotNetNuke.Entities.Portals;
 using DotNetNuke.Entities.Users;
 
-namespace FortyFingers.UserSelector.Components
+namespace FortyFingers.Impersonator.Components
 {
     public static class UserSwitcherController
     {

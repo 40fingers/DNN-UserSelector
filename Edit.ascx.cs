@@ -13,7 +13,7 @@ using DotNetNuke.Framework;
 using DotNetNuke.Security;
 using DotNetNuke.Services.Localization;
 
-namespace FortyFingers.UserSelector
+namespace FortyFingers.Impersonator
 {
     public partial class Edit : PortalModuleBase
     {

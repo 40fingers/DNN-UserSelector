@@ -6,7 +6,7 @@ using System.Web;
 using DotNetNuke.Entities.Modules;
 using FortyFingers.Library;
 
-namespace FortyFingers.UserSelector.Components
+namespace FortyFingers.Impersonator.Components
 {
     public class Config
     {

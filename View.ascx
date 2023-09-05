@@ -1,4 +1,4 @@
-﻿<%@ Control Language="C#" AutoEventWireup="true" CodeBehind="View.ascx.cs" Inherits="FortyFingers.UserSelector.View" %>
+﻿<%@ Control Language="C#" AutoEventWireup="true" CodeBehind="View.ascx.cs" Inherits="FortyFingers.Impersonator.View" %>
 <%@ Register TagPrefix="dnn" TagName="Label" Src="~/controls/LabelControl.ascx" %>
 <div runat="server" id="SelectUserDiv" class="dnnForm">
     <asp:Label runat="server" ID="NotAllowedLabel" resourcekey="NotAllowedLabel" CssClass="dnnFormMessage dnnFormInfo"></asp:Label>

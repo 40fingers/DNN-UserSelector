@@ -19,7 +19,7 @@
   -->
     <PropertyGroup>
         <CompanyName>40Fingers</CompanyName>
-        <ModuleName>UserSelector</ModuleName>
+        <ModuleName>Impersonator</ModuleName>
         <InstallDir>_Installation</InstallDir>
         <svn></svn>
         <BinDir>$(MSBuildProjectDirectory)\bin</BinDir>
@@ -180,7 +180,7 @@
         </CreateItem>
         <Copy SourceFiles="@(Assemblies)" DestinationFolder="$(DnnInstallFolder)\bin\" SkipUnchangedFiles="false" ContinueOnError="true" />
 
-        <CreateItem Include="$(DnnInstallFolder)\DesktopModules\40Fingers\UserSelector\**;">
+        <CreateItem Include="$(DnnInstallFolder)\DesktopModules\40Fingers\Impersonator\**;">
           <Output TaskParameter="Include" ItemName="deleteFiles" />
         </CreateItem>
         <Delete ContinueOnError="true" Files="@(deleteFiles)"></Delete>
@@ -211,9 +211,7 @@
                       $(MSBuildProjectDirectory)\Templates\**">
           <Output TaskParameter="Include" ItemName="ModuleFiles" />
         </CreateItem>
-        <Copy SourceFiles="@(ModuleFiles)" DestinationFolder="$(DnnInstallFolder)\DesktopModules\40Fingers\UserSelector\%(RecursiveDir)" SkipUnchangedFiles="false" ContinueOnError="true" />
+        <Copy SourceFiles="@(ModuleFiles)" DestinationFolder="$(DnnInstallFolder)\DesktopModules\40Fingers\Impersonator\%(RecursiveDir)" SkipUnchangedFiles="false" ContinueOnError="true" />
 
     </Target>
 </Project>
-
-

@@ -7,7 +7,7 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace FortyFingers.UserSelector {
+namespace FortyFingers.Impersonator {
     
     
     public partial class Edit {

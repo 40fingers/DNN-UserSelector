@@ -15,10 +15,10 @@ using DotNetNuke.Entities.Users;
 using DotNetNuke.Framework;
 using DotNetNuke.Security;
 using DotNetNuke.Services.Localization;
-using FortyFingers.UserSelector.Components;
-using Config = FortyFingers.UserSelector.Components.Config;
+using FortyFingers.Impersonator.Components;
+using Config = FortyFingers.Impersonator.Components.Config;
 
-namespace FortyFingers.UserSelector
+namespace FortyFingers.Impersonator
 {
     public partial class View : PortalModuleBase, IActionable
     {

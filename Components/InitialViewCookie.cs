@@ -6,7 +6,7 @@ using System.Xml;
 using DotNetNuke.Entities.Users;
 using FortyFingers.Library;
 
-namespace FortyFingers.UserSelector.Components
+namespace FortyFingers.Impersonator.Components
 {
     public class InitialViewCookie
     {

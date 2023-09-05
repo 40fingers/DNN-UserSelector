@@ -7,7 +7,7 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace FortyFingers.UserSelector
+namespace FortyFingers.Impersonator
 {
 
 

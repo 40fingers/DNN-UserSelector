@@ -8,7 +8,7 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace FortyFingers.UserSelector.App_LocalResources {
+namespace FortyFingers.Impersonator.App_LocalResources {
     using System;
     
     
@@ -39,7 +39,7 @@ namespace FortyFingers.UserSelector.App_LocalResources {
         internal static global::System.Resources.ResourceManager ResourceManager {
             get {
                 if (object.ReferenceEquals(resourceMan, null)) {
-                    global::System.Resources.ResourceManager temp = new global::System.Resources.ResourceManager("FortyFingers.UserSelector.App_LocalResources.Settings.ascx", typeof(Settings_ascx).Assembly);
+                    global::System.Resources.ResourceManager temp = new global::System.Resources.ResourceManager("FortyFingers.Impersonator.App_LocalResources.Settings.ascx", typeof(Settings_ascx).Assembly);
                     resourceMan = temp;
                 }
                 return resourceMan;
