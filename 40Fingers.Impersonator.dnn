@@ -71,6 +71,31 @@
         </moduleDefinitions>
       </desktopModule>
     </component>
+      <component type="File">
+        <files>
+          <basePath>\</basePath>
+          <file>
+            <name>DesktopModules\Admin\Dnn.PersonaBar\Modules\40Fingers.Impersonator\Impersonator.html</name>
+            <sourceFileName>Dnn.PersonaBar\Modules\40Fingers.Impersonator\Impersonator.html</sourceFileName>
+          </file>
+          <file>
+            <name>DesktopModules\Admin\Dnn.PersonaBar\Modules\40Fingers.Impersonator\App_LocalResources\Impersonator.resx</name>
+            <sourceFileName>Dnn.PersonaBar\Modules\40Fingers.Impersonator\App_LocalResources\Impersonator.resx</sourceFileName>
+          </file>
+          <file>
+            <name>DesktopModules\Admin\Dnn.PersonaBar\Modules\40Fingers.Impersonator\css\Impersonator.css</name>
+            <sourceFileName>Dnn.PersonaBar\Modules\40Fingers.Impersonator\css\Impersonator.css</sourceFileName>
+          </file>
+          <file>
+            <name>DesktopModules\Admin\Dnn.PersonaBar\Modules\40Fingers.Impersonator\scripts\RocketCDS.js</name>
+            <sourceFileName>Dnn.PersonaBar\Modules\40Fingers.Impersonator\scripts\Impersonator.js</sourceFileName>
+          </file>
+          <file>
+            <name>\DesktopModules\Admin\Dnn.PersonaBar\images\Logo.svg</name>
+            <sourceFileName>Impersonator-logo.svg</sourceFileName>
+          </file>
+        </files>
+      </component>
     <component type="Assembly">
       <assemblies>
         <basePath>bin</basePath>

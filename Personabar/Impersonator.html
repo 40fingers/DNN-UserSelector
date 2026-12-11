@@ -1,0 +1,22 @@
+﻿<div id="40f-persona-bar-impersonator">
+
+    <script type="text/javascript" src="/DesktopModules/Admin/Dnn.PersonaBar/Modules/40Fingers.Impersonator/Impersonator.js?v=1"></script>
+    <link rel="stylesheet" href="/DesktopModules/Admin/Dnn.PersonaBar/Modules/40Fingers.Impersonator/Impersonator.css">
+
+    <div id="adminpanel">
+        <div class="impersonator_loader">
+            <span class="impersonator_loader_inner">
+            </span>
+        </div>
+    </div>
+
+    <script type="text/javascript">
+
+    $(document).ready(function () {
+        $('#adminpanel').getSimplisity('/Desktopmodules/dnnrocket/api/rocket/action', 'dashboard_adminpanel', '{"systemkey":"rocketportal"}', '')
+    });
+
+    </script>
+
+
+</div>
