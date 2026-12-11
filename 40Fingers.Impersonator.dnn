@@ -75,16 +75,16 @@
         <files>
           <basePath>\</basePath>
           <file>
-            <name>DesktopModules\Admin\Dnn.PersonaBar\Modules\40Fingers.Impersonator\Impersonator.html</name>
-            <sourceFileName>Personabar\Impersonator.html</sourceFileName>
+            <name>DesktopModules\Admin\Dnn.PersonaBar\Modules\40Fingers.Impersonator\Impersonate.html</name>
+            <sourceFileName>Personabar\Impersonate.html</sourceFileName>
           </file>
           <file>
-            <name>DesktopModules\Admin\Dnn.PersonaBar\Modules\40Fingers.Impersonator\scripts\Impersonator.js</name>
-            <sourceFileName>Personabar\Impersonator.js</sourceFileName>
+            <name>DesktopModules\Admin\Dnn.PersonaBar\Modules\40Fingers.Impersonator\scripts\Impersonate.js</name>
+            <sourceFileName>Personabar\Impersonate.js</sourceFileName>
           </file>
           <file>
-            <name>DesktopModules\Admin\Dnn.PersonaBar\Modules\40Fingers.Impersonator\css\Impersonator.css</name>
-            <sourceFileName>Personabar\Impersonator.css</sourceFileName>
+            <name>DesktopModules\Admin\Dnn.PersonaBar\Modules\40Fingers.Impersonator\css\Impersonate.css</name>
+            <sourceFileName>Personabar\Impersonate.css</sourceFileName>
           </file>
           <file>
             <name>DesktopModules\Admin\Dnn.PersonaBar\Modules\40Fingers.Impersonator\App_LocalResources\Impersonator.resx</name>
@@ -99,7 +99,7 @@
           <folderName>40Fingers.Impersonator</folderName>
           <controller>FortyFingers.Impersonator.Components.ImpersonatorMenuController, 40Fingers.DNN.Modules.Impersonator</controller>
           <resourceKey>nav_Impersonator</resourceKey>
-          <path>Impersonator</path>
+          <path>Impersonate</path>
           <parent>Manage</parent>
           <order>80</order>
           <allowHost>true</allowHost>

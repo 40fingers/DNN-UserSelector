@@ -158,9 +158,9 @@
 					    $(MSBuildProjectDirectory)\ReleaseNotes.htm;
                         $(MSBuildProjectDirectory)\**\*.SqlDataProvider;
 					    $(MSBuildProjectDirectory)\*.dnn;
-					    $(MSBuildProjectDirectory)\Personabar\Impersonator.html;
-					    $(MSBuildProjectDirectory)\Personabar\Impersonator.js;
-					    $(MSBuildProjectDirectory)\Personabar\Impersonator.css;
+					    $(MSBuildProjectDirectory)\Personabar\Impersonate.html;
+					    $(MSBuildProjectDirectory)\Personabar\Impersonate.js;
+					    $(MSBuildProjectDirectory)\Personabar\Impersonate.css;
 					    $(MSBuildProjectDirectory)\Personabar\App_LocalResources\Impersonator.resx;">
             <Output TaskParameter="Include" ItemName="install"/>
         </CreateItem>
@@ -226,9 +226,9 @@
             <PersonaBarDir>$(DnnInstallFolder)\DesktopModules\Admin\Dnn.PersonaBar\Modules\40Fingers.Impersonator</PersonaBarDir>
         </PropertyGroup>
         <MakeDir Directories="$(PersonaBarDir)\scripts;$(PersonaBarDir)\css;$(PersonaBarDir)\App_LocalResources" />
-        <Copy SourceFiles="$(MSBuildProjectDirectory)\Personabar\Impersonator.html" DestinationFiles="$(PersonaBarDir)\Impersonator.html" SkipUnchangedFiles="false" />
-        <Copy SourceFiles="$(MSBuildProjectDirectory)\Personabar\Impersonator.js" DestinationFiles="$(PersonaBarDir)\scripts\Impersonator.js" SkipUnchangedFiles="false" />
-        <Copy SourceFiles="$(MSBuildProjectDirectory)\Personabar\Impersonator.css" DestinationFiles="$(PersonaBarDir)\css\Impersonator.css" SkipUnchangedFiles="false" />
+        <Copy SourceFiles="$(MSBuildProjectDirectory)\Personabar\Impersonate.html" DestinationFiles="$(PersonaBarDir)\Impersonate.html" SkipUnchangedFiles="false" />
+        <Copy SourceFiles="$(MSBuildProjectDirectory)\Personabar\Impersonate.js" DestinationFiles="$(PersonaBarDir)\scripts\Impersonate.js" SkipUnchangedFiles="false" />
+        <Copy SourceFiles="$(MSBuildProjectDirectory)\Personabar\Impersonate.css" DestinationFiles="$(PersonaBarDir)\css\Impersonate.css" SkipUnchangedFiles="false" />
         <Copy SourceFiles="$(MSBuildProjectDirectory)\Personabar\App_LocalResources\Impersonator.resx" DestinationFiles="$(PersonaBarDir)\App_LocalResources\Impersonator.resx" SkipUnchangedFiles="false" />
     </Target>
 </Project>

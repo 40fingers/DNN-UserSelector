@@ -162,9 +162,9 @@
     <Content Include="License.htm" />
     <Content Include="msbuild\custombuildparams.xml" />
     <Content Include="msbuild\version.txt" />
-    <Content Include="Personabar\Impersonator.css" />
-    <Content Include="Personabar\Impersonator.html" />
-    <Content Include="Personabar\Impersonator.js" />
+    <Content Include="Personabar\Impersonate.css" />
+    <Content Include="Personabar\Impersonate.html" />
+    <Content Include="Personabar\Impersonate.js" />
     <Content Include="Personabar\Impersonator.svg" />
     <Content Include="ReleaseNotes.htm" />
     <Content Include="View.ascx" />
