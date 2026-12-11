@@ -1,5 +1,5 @@
 ﻿<dotnetnuke type="Package" version="5.0">
-  <packages><package name="40Fingers.Impersonator" type="Module" version="03.00.02">
+  <packages><package name="40Fingers.Impersonator" type="Module" version="04.00.00">
   <friendlyName>40Fingers Impersonator</friendlyName>
     <description>
       <![CDATA[
@@ -76,25 +76,56 @@
           <basePath>\</basePath>
           <file>
             <name>DesktopModules\Admin\Dnn.PersonaBar\Modules\40Fingers.Impersonator\Impersonator.html</name>
-            <sourceFileName>Dnn.PersonaBar\Modules\40Fingers.Impersonator\Impersonator.html</sourceFileName>
+            <sourceFileName>Personabar\Impersonator.html</sourceFileName>
           </file>
           <file>
-            <name>DesktopModules\Admin\Dnn.PersonaBar\Modules\40Fingers.Impersonator\App_LocalResources\Impersonator.resx</name>
-            <sourceFileName>Dnn.PersonaBar\Modules\40Fingers.Impersonator\App_LocalResources\Impersonator.resx</sourceFileName>
+            <name>DesktopModules\Admin\Dnn.PersonaBar\Modules\40Fingers.Impersonator\scripts\Impersonator.js</name>
+            <sourceFileName>Personabar\Impersonator.js</sourceFileName>
           </file>
           <file>
             <name>DesktopModules\Admin\Dnn.PersonaBar\Modules\40Fingers.Impersonator\css\Impersonator.css</name>
-            <sourceFileName>Dnn.PersonaBar\Modules\40Fingers.Impersonator\css\Impersonator.css</sourceFileName>
+            <sourceFileName>Personabar\Impersonator.css</sourceFileName>
           </file>
           <file>
-            <name>DesktopModules\Admin\Dnn.PersonaBar\Modules\40Fingers.Impersonator\scripts\RocketCDS.js</name>
-            <sourceFileName>Dnn.PersonaBar\Modules\40Fingers.Impersonator\scripts\Impersonator.js</sourceFileName>
-          </file>
-          <file>
-            <name>\DesktopModules\Admin\Dnn.PersonaBar\images\Logo.svg</name>
-            <sourceFileName>Impersonator-logo.svg</sourceFileName>
+            <name>DesktopModules\Admin\Dnn.PersonaBar\Modules\40Fingers.Impersonator\App_LocalResources\Impersonator.resx</name>
+            <sourceFileName>Personabar\App_LocalResources\Impersonator.resx</sourceFileName>
           </file>
         </files>
+      </component>
+      <component type="PersonaBarMenu">
+        <menu>
+          <identifier>40Fingers.Impersonator</identifier>
+          <moduleName>Impersonator</moduleName>
+          <folderName>40Fingers.Impersonator</folderName>
+          <controller>FortyFingers.Impersonator.Components.ImpersonatorMenuController, 40Fingers.DNN.Modules.Impersonator</controller>
+          <resourceKey>nav_Impersonator</resourceKey>
+          <path>Impersonator</path>
+          <parent>Manage</parent>
+          <order>80</order>
+          <allowHost>true</allowHost>
+          <defaultPermissions>Administrators</defaultPermissions>
+        </menu>
+      </component>
+      <component type="Config">
+        <config>
+          <configFile>web.config</configFile>
+          <install>
+            <configuration>
+              <nodes>
+                <node path="/configuration/system.webServer/modules" action="update" key="name" collision="overwrite">
+                  <add name="FortyFingersImpersonatorBanner" type="FortyFingers.Impersonator.Components.ImpersonatorBannerModule, 40Fingers.DNN.Modules.Impersonator" preCondition="managedHandler" />
+                </node>
+              </nodes>
+            </configuration>
+          </install>
+          <uninstall>
+            <configuration>
+              <nodes>
+                <node path="/configuration/system.webServer/modules/add[@name='FortyFingersImpersonatorBanner']" action="remove" />
+              </nodes>
+            </configuration>
+          </uninstall>
+        </config>
       </component>
     <component type="Assembly">
       <assemblies>

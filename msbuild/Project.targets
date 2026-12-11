@@ -131,7 +131,8 @@
 						          $(MSBuildProjectDirectory)\Dependencies\**;
 						          $(MSBuildProjectDirectory)\**\Properties\**;
 						          $(MSBuildProjectDirectory)\*.dnn;
-						          $(MSBuildProjectDirectory)\**\msbuild\**"
+						          $(MSBuildProjectDirectory)\**\msbuild\**;
+						          $(MSBuildProjectDirectory)\Personabar\**"
 					          Include="$(MSBuildProjectDirectory)\**\*.ascx;
 						          $(MSBuildProjectDirectory)\**\*.aspx;
 						          $(MSBuildProjectDirectory)\**\*.ashx;
@@ -156,7 +157,11 @@
 					    $(MSBuildProjectDirectory)\License.htm;
 					    $(MSBuildProjectDirectory)\ReleaseNotes.htm;
                         $(MSBuildProjectDirectory)\**\*.SqlDataProvider;
-					    $(MSBuildProjectDirectory)\*.dnn;">
+					    $(MSBuildProjectDirectory)\*.dnn;
+					    $(MSBuildProjectDirectory)\Personabar\Impersonator.html;
+					    $(MSBuildProjectDirectory)\Personabar\Impersonator.js;
+					    $(MSBuildProjectDirectory)\Personabar\Impersonator.css;
+					    $(MSBuildProjectDirectory)\Personabar\App_LocalResources\Impersonator.resx;">
             <Output TaskParameter="Include" ItemName="install"/>
         </CreateItem>
 
@@ -174,11 +179,11 @@
     <Target Name="CopyFilesToDotNetNuke">
         <!-- Copy assemblies and Debug Info to DNN Bin Dir -->
         <Message Text="MSBUILD: copying files to $(DnnInstallFolder)" Importance="high"></Message>
-        <CreateItem Include="$(BinDir)\*.pdb;$(BinDir)\*.dll;
-                            $(BinDir)\*.pdb;$(BinDir)\*.pdb">
+        <CreateItem Include="$(BinDir)\40Fingers.DNN.Modules.Impersonator.dll;$(BinDir)\40Fingers.DNN.Modules.Impersonator.pdb">
             <Output TaskParameter="Include" ItemName="Assemblies" />
         </CreateItem>
         <Copy SourceFiles="@(Assemblies)" DestinationFolder="$(DnnInstallFolder)\bin\" SkipUnchangedFiles="false" ContinueOnError="true" />
+        <CallTarget Targets="CopyPersonaBarFiles" />
 
         <CreateItem Include="$(DnnInstallFolder)\DesktopModules\40Fingers\Impersonator\**;">
           <Output TaskParameter="Include" ItemName="deleteFiles" />
@@ -194,7 +199,8 @@
 						          $(MSBuildProjectDirectory)\**\My Project\**;
 						          $(MSBuildProjectDirectory)\Dependencies\**;
 						          $(MSBuildProjectDirectory)\**\Properties\**;
-						          $(MSBuildProjectDirectory)\**\msbuild\**"
+						          $(MSBuildProjectDirectory)\**\msbuild\**;
+						          $(MSBuildProjectDirectory)\Personabar\**"
                     Include="$(MSBuildProjectDirectory)\**\*.ascx;
 						          $(MSBuildProjectDirectory)\**\*.aspx;
 						          $(MSBuildProjectDirectory)\**\*.ashx;
@@ -213,5 +219,16 @@
         </CreateItem>
         <Copy SourceFiles="@(ModuleFiles)" DestinationFolder="$(DnnInstallFolder)\DesktopModules\40Fingers\Impersonator\%(RecursiveDir)" SkipUnchangedFiles="false" ContinueOnError="true" />
 
+    </Target>
+
+    <Target Name="CopyPersonaBarFiles">
+        <PropertyGroup>
+            <PersonaBarDir>$(DnnInstallFolder)\DesktopModules\Admin\Dnn.PersonaBar\Modules\40Fingers.Impersonator</PersonaBarDir>
+        </PropertyGroup>
+        <MakeDir Directories="$(PersonaBarDir)\scripts;$(PersonaBarDir)\css;$(PersonaBarDir)\App_LocalResources" />
+        <Copy SourceFiles="$(MSBuildProjectDirectory)\Personabar\Impersonator.html" DestinationFiles="$(PersonaBarDir)\Impersonator.html" SkipUnchangedFiles="false" />
+        <Copy SourceFiles="$(MSBuildProjectDirectory)\Personabar\Impersonator.js" DestinationFiles="$(PersonaBarDir)\scripts\Impersonator.js" SkipUnchangedFiles="false" />
+        <Copy SourceFiles="$(MSBuildProjectDirectory)\Personabar\Impersonator.css" DestinationFiles="$(PersonaBarDir)\css\Impersonator.css" SkipUnchangedFiles="false" />
+        <Copy SourceFiles="$(MSBuildProjectDirectory)\Personabar\App_LocalResources\Impersonator.resx" DestinationFiles="$(PersonaBarDir)\App_LocalResources\Impersonator.resx" SkipUnchangedFiles="false" />
     </Target>
 </Project>

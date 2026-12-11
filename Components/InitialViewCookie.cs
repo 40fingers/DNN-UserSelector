@@ -11,15 +11,37 @@ namespace FortyFingers.Impersonator.Components
     public class InitialViewCookie
     {
         private const string CookieVersion = "1";
-        private int ModuleId { get; set; }
-        public InitialViewCookie(int moduleId)
-        {
-            ModuleId = moduleId;
+        private int PortalId { get; set; }
 
-            var req = HttpContext.Current.Request;
+        public static InitialViewCookie TryRead(int portalId)
+        {
+            try
+            {
+                if (CookieUtil.GetEncryptedCookie(CookieKeyFor(portalId)) == null)
+                    return null;
+
+                return new InitialViewCookie(portalId, createIfMissing: false);
+            }
+            catch
+            {
+                return null;
+            }
+        }
+
+        public static InitialViewCookie GetOrCreate(int portalId)
+        {
+            return new InitialViewCookie(portalId, createIfMissing: true);
+        }
+
+        private InitialViewCookie(int portalId, bool createIfMissing)
+        {
+            PortalId = portalId;
 
             if (CookieUtil.GetEncryptedCookie(CookieKey) == null)
             {
+                if (!createIfMissing)
+                    throw new InvalidOperationException("Impersonation cookie is missing.");
+
                 CreateXml();
                 SetCookie();
             }
@@ -29,26 +51,32 @@ namespace FortyFingers.Impersonator.Components
             }
         }
 
+        private static string CookieKeyFor(int portalId)
+        {
+            return string.Format("{0}-{1}", Constants.InitialViewCookieName, portalId);
+        }
+
         private string CookieKey
         {
-            get { return string.Format("{0}-{1}", Constants.InitialViewCookieName, ModuleId); }
+            get { return CookieKeyFor(PortalId); }
         }
 
         private void GetCookie()
         {
             var value = CookieUtil.GetEncryptedCookieValue(CookieKey);
 
+            if (string.IsNullOrEmpty(value))
+                throw new InvalidOperationException("Impersonation cookie is empty.");
+
             CookieXmlDoc = new XmlDocument();
             CookieXmlDoc.LoadXml(value);
 
-            // see if the version of the cookie matches the current version
-            if (Version != CookieVersion)
-            {
-                // no matching version:
-                // delete the cookie and re-init
-                Delete();
-                CreateXml();
-            }
+            var versionNode = CookieXmlDoc.SelectSingleNode("userselector/version");
+            if (versionNode == null || versionNode.InnerText != CookieVersion)
+                throw new InvalidOperationException("Impersonation cookie is not current.");
+
+            // Rewrite under the plain cookie name. Never rebuild it from the user who is logged in now.
+            SetCookie();
         }
 
         private void SetCookie()
@@ -90,19 +118,8 @@ namespace FortyFingers.Impersonator.Components
         {
             get
             {
-                // check for possible nullreferences
-                if (CookieXmlDoc.SelectSingleNode("userselector/version") == null)
-                {
-                    // appearently there is no version element:
-                    // delete the cookie and re-init
-                    Delete();
-                    CreateXml();
-
-                    // initialize if needed
-                    Version = CookieVersion;
-                }
-
-                return CookieXmlDoc.SelectSingleNode("userselector/version").InnerText;
+                var versionNode = CookieXmlDoc.SelectSingleNode("userselector/version");
+                return versionNode == null ? string.Empty : versionNode.InnerText;
             }
             private set
             {

@@ -32,11 +32,6 @@ namespace FortyFingers.Impersonator
             SelectUserDiv.Visible = InitialViewCookie.IsSuperUser || InitialViewCookie.UserRoles.Any(r => Config.AllowedRoles.Contains(r));
             NotAllowedLabel.Visible = !SelectUserDiv.Visible;
 
-            // if the module is not visible, we're removing the cookie
-            // that gives the user a chance to login as a different user
-            // and try to view the module again
-            if (!SelectUserDiv.Visible) InitialViewCookie.Delete();
-
             if (!IsPostBack)
             {
                 FillBackToInitialUserButton();
@@ -80,7 +75,7 @@ namespace FortyFingers.Impersonator
             get
             {
                 if (_initialViewCookie == null)
-                    _initialViewCookie = new InitialViewCookie(ModuleId);
+                    _initialViewCookie = InitialViewCookie.GetOrCreate(PortalId);
 
                 return _initialViewCookie;
             }

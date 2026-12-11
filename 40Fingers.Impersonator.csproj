@@ -52,6 +52,10 @@
     <Prefer32Bit>false</Prefer32Bit>
   </PropertyGroup>
   <ItemGroup>
+    <Reference Include="Dnn.PersonaBar.Library">
+      <HintPath>D:\Websites\dev\dev-1012\files\bin\Dnn.PersonaBar.Library.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
     <Reference Include="DotNetNuke, Version=9.12.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>packages\DotNetNuke.Core.9.12.0\lib\net45\DotNetNuke.dll</HintPath>
     </Reference>
@@ -117,6 +121,9 @@
     </Compile>
     <Compile Include="Components\Config.cs" />
     <Compile Include="Components\Constants.cs" />
+    <Compile Include="Components\ImpersonationRules.cs" />
+    <Compile Include="Components\ImpersonatorBannerModule.cs" />
+    <Compile Include="Components\ImpersonatorMenuController.cs" />
     <Compile Include="40FingersLib\CookieUtil.cs" />
     <Compile Include="40FingersLib\EncryptionUtils.cs" />
     <Compile Include="Components\InitialViewCookie.cs" />
@@ -129,6 +136,7 @@
       <DependentUpon>Edit.ascx</DependentUpon>
     </Compile>
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Services\ImpersonationModels.cs" />
     <Compile Include="Services\ImpersonatorController.cs" />
     <Compile Include="Services\RouteMapper.cs" />
     <Compile Include="Settings.ascx.cs">
@@ -159,7 +167,6 @@
     <Content Include="Personabar\Impersonator.js" />
     <Content Include="Personabar\Impersonator.svg" />
     <Content Include="ReleaseNotes.htm" />
-    <Content Include="Sql\04.00.00.Sql" />
     <Content Include="View.ascx" />
     <Content Include="Personabar\App_LocalResources\Impersonator.resx" />
   </ItemGroup>

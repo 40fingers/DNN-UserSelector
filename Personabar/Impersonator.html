@@ -1,22 +1,16 @@
-﻿<div id="40f-persona-bar-impersonator">
-
-    <script type="text/javascript" src="/DesktopModules/Admin/Dnn.PersonaBar/Modules/40Fingers.Impersonator/Impersonator.js?v=1"></script>
-    <link rel="stylesheet" href="/DesktopModules/Admin/Dnn.PersonaBar/Modules/40Fingers.Impersonator/Impersonator.css">
-
-    <div id="adminpanel">
-        <div class="impersonator_loader">
-            <span class="impersonator_loader_inner">
-            </span>
-        </div>
+﻿<div class="impersonator-panel">
+    <h2>Impersonate</h2>
+    <p class="impersonator-note">Signs this browser in as the selected user.</p>
+    <div class="impersonator-status">Loading...</div>
+    <div class="impersonator-error" style="display:none;"></div>
+    <label class="impersonator-label" for="impersonator-search">Username, display name, or user id</label>
+    <div class="impersonator-search-row">
+        <input type="text" id="impersonator-search" class="impersonator-search" autocomplete="off" />
+        <button type="button" class="impersonator-switch">Switch</button>
     </div>
-
-    <script type="text/javascript">
-
-    $(document).ready(function () {
-        $('#adminpanel').getSimplisity('/Desktopmodules/dnnrocket/api/rocket/action', 'dashboard_adminpanel', '{"systemkey":"rocketportal"}', '')
-    });
-
-    </script>
-
-
+    <ul class="impersonator-results"></ul>
+    <div class="impersonator-actions">
+        <button type="button" class="impersonator-anonymous">Become anonymous</button>
+        <button type="button" class="impersonator-back" style="display:none;">Switch back</button>
+    </div>
 </div>
