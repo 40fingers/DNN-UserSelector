@@ -1,4 +1,4 @@
-﻿<%@ Control Language="C#" AutoEventWireup="true" CodeBehind="Settings.ascx.cs" Inherits="FortyFingers.UserSelector.Settings" %>
+﻿<%@ Control Language="C#" AutoEventWireup="true" CodeBehind="Settings.ascx.cs" Inherits="FortyFingers.Impersonator.Settings" %>
 <%@ Register TagPrefix="dnn" TagName="Label" Src="~/controls/LabelControl.ascx" %>
 <table width="550" cellspacing="0" cellpadding="4" border="0" width=100%>
     <tr>
@@ -48,4 +48,3 @@
         </td>
     </tr>
 </table>
-

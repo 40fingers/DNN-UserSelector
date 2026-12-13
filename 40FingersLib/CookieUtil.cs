@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
-using FortyFingers.UserSelector.Components;
+using FortyFingers.Impersonator.Components;
 
 namespace FortyFingers.Library
 {
@@ -33,13 +33,13 @@ namespace FortyFingers.Library
             SetCookie(key, value, expires);
         }
 
-        // SetEncryptedCookie - key & value only
+        // SetEncryptedCookie - key & value only.
+        // The name stays plain. Encrypting it does not round-trip: the browser
+        // sends the name back and ASP.NET decodes it, so the lookup misses.
         public static void SetEncryptedCookie(string key, string value)
         {
-            // Convert parts
             if (!HttpContext.Current.IsDebuggingEnabled)
             {
-                key = EncryptionUtils.Encrypt(key);
                 value = EncryptionUtils.Encrypt(value);
             }
             SetCookie(key, value);
@@ -48,10 +48,8 @@ namespace FortyFingers.Library
         // SetEncryptedCookie - overloaded method with expires parameter
         public static void SetEncryptedCookie(string key, string value, DateTime expires)
         {
-            // Convert parts
             if (!HttpContext.Current.IsDebuggingEnabled)
             {
-                key = EncryptionUtils.Encrypt(key);
                 value = EncryptionUtils.Encrypt(value);
             }
             SetCookie(key, value, expires);
@@ -84,16 +82,34 @@ namespace FortyFingers.Library
         // final step to set the cookie to the response clause
         public static void SetCookie(HttpCookie cookie)
         {
+            cookie.Path = "/";
+            cookie.HttpOnly = true;
             DeleteCookie(cookie.Name);
             HttpContext.Current.Response.Cookies.Add(cookie);
         }
 
         public static void DeleteEncryptedCookie(string key)
         {
-            if (HttpContext.Current.Response.Cookies[EncryptionUtils.Encrypt(key)] != null)
+            ExpireCookie(HttpContext.Current.Server.UrlEncode(key));
+
+            // Drop a cookie left behind by the old encrypted-name format.
+            if (!HttpContext.Current.IsDebuggingEnabled)
             {
-                HttpContext.Current.Response.Cookies.Remove(EncryptionUtils.Encrypt(key));
+                var encrypted = EncryptionUtils.Encrypt(key);
+                ExpireCookie(encrypted);
+                ExpireCookie(HttpContext.Current.Server.UrlEncode(encrypted));
             }
+        }
+
+        private static void ExpireCookie(string key)
+        {
+            var expired = new HttpCookie(key, "")
+            {
+                Expires = DateTime.UtcNow.AddDays(-1),
+                Path = "/",
+                HttpOnly = true
+            };
+            HttpContext.Current.Response.Cookies.Set(expired);
         }
 
         public static void DeleteCookie(string key)
@@ -135,29 +151,49 @@ namespace FortyFingers.Library
 
         public static string GetEncryptedCookieValue(string key)
         {
-            // encrypt key only - encoding done in GetCookieValue
-            if (!HttpContext.Current.IsDebuggingEnabled)
+            var cookie = FindRequestCookie(key);
+            if (cookie == null || string.IsNullOrEmpty(cookie.Value))
+                return "";
+
+            var decoded = HttpContext.Current.Server.UrlDecode(cookie.Value);
+            if (HttpContext.Current.IsDebuggingEnabled)
+                return decoded;
+
+            try
             {
-                key = EncryptionUtils.Encrypt(key);
+                return EncryptionUtils.Decrypt(decoded);
             }
-            // get value 
-            string value;
-            value = GetCookieValue(key);
-            // decrypt value
-            if (!HttpContext.Current.IsDebuggingEnabled)
+            catch
             {
-                value = EncryptionUtils.Decrypt(value);
+                try
+                {
+                    return EncryptionUtils.Decrypt(cookie.Value);
+                }
+                catch
+                {
+                    return "";
+                }
             }
-            return value;
         }
 
         public static HttpCookie GetEncryptedCookie(string key)
         {
-            if (!HttpContext.Current.IsDebuggingEnabled)
-            {
-                key = EncryptionUtils.Encrypt(key);
-            }
-            return GetCookie(key);
+            return FindRequestCookie(key);
+        }
+
+        private static HttpCookie FindRequestCookie(string key)
+        {
+            var request = HttpContext.Current.Request;
+            var server = HttpContext.Current.Server;
+            var cookie = request.Cookies.Get(server.UrlEncode(key));
+            if (cookie != null || HttpContext.Current.IsDebuggingEnabled)
+                return cookie;
+
+            // Older builds encrypted the name. ASP.NET decodes that name before
+            // it lands in Request.Cookies, so check both forms.
+            var encrypted = EncryptionUtils.Encrypt(key);
+            return request.Cookies.Get(encrypted)
+                ?? request.Cookies.Get(server.UrlEncode(encrypted));
         }
 
         public static HttpCookie GetCookie(string key)

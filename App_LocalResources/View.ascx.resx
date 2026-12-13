@@ -153,4 +153,7 @@
   <data name="AdminLabel.Text" xml:space="preserve">
     <value>Login as Administrator:</value>
   </data>
+  <data name="SeePersonabarLabel.Text" xml:space="preserve">
+    <value>Impersonator can also be found in the personabar. It is not required to use it as a module.</value>
+  </data>
 </root>

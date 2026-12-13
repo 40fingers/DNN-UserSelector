@@ -7,7 +7,7 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace FortyFingers.UserSelector
+namespace FortyFingers.Impersonator
 {
 
 
@@ -22,6 +22,15 @@ namespace FortyFingers.UserSelector
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.HtmlControls.HtmlGenericControl SelectUserDiv;
+
+        /// <summary>
+        /// SeePersonabarLabel control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label SeePersonabarLabel;
 
         /// <summary>
         /// NotAllowedLabel control.

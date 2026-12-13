@@ -15,10 +15,10 @@ using DotNetNuke.Entities.Users;
 using DotNetNuke.Framework;
 using DotNetNuke.Security;
 using DotNetNuke.Services.Localization;
-using FortyFingers.UserSelector.Components;
-using Config = FortyFingers.UserSelector.Components.Config;
+using FortyFingers.Impersonator.Components;
+using Config = FortyFingers.Impersonator.Components.Config;
 
-namespace FortyFingers.UserSelector
+namespace FortyFingers.Impersonator
 {
     public partial class View : PortalModuleBase, IActionable
     {
@@ -31,11 +31,6 @@ namespace FortyFingers.UserSelector
             // or if the user is (or has been) SuperUser
             SelectUserDiv.Visible = InitialViewCookie.IsSuperUser || InitialViewCookie.UserRoles.Any(r => Config.AllowedRoles.Contains(r));
             NotAllowedLabel.Visible = !SelectUserDiv.Visible;
-
-            // if the module is not visible, we're removing the cookie
-            // that gives the user a chance to login as a different user
-            // and try to view the module again
-            if (!SelectUserDiv.Visible) InitialViewCookie.Delete();
 
             if (!IsPostBack)
             {
@@ -80,7 +75,7 @@ namespace FortyFingers.UserSelector
             get
             {
                 if (_initialViewCookie == null)
-                    _initialViewCookie = new InitialViewCookie(ModuleId);
+                    _initialViewCookie = InitialViewCookie.GetOrCreate(PortalId);
 
                 return _initialViewCookie;
             }

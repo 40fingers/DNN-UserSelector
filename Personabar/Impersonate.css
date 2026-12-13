@@ -1,0 +1,56 @@
+﻿#impersonator-container .impersonator-toolbar {
+    margin-bottom: 16px;
+}
+
+#impersonator-container .impersonator-toolbar button {
+    margin-left: 8px;
+    vertical-align: middle;
+}
+
+#impersonator-container .impersonator-search {
+    padding: 12px;
+    margin-right: 12px;
+    height: 44px;
+    box-sizing: border-box;
+    border: 1px solid #c8c8c8;
+    border-radius: 3px;
+    vertical-align: middle;
+    min-width: 280px;
+}
+
+#impersonator-container .impersonator-status {
+    color: #6f7273;
+    margin-bottom: 16px;
+}
+
+#impersonator-container .impersonator-error {
+    margin-bottom: 12px;
+    color: #ea2134;
+}
+
+#impersonator-container .impersonator-results {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+#impersonator-container .impersonator-results li {
+    border-bottom: 1px solid #c8c8c8;
+}
+
+#impersonator-container .impersonator-results button {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 15px 18px;
+    margin: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    font: inherit;
+    color: inherit;
+}
+
+#impersonator-container .impersonator-results button:hover {
+    background: #f7f7f7;
+}
