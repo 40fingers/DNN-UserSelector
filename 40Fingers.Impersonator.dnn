@@ -49,15 +49,6 @@
                 <viewOrder>0</viewOrder>
               </moduleControl>
               <moduleControl>
-                <controlKey>Edit</controlKey>
-                <controlSrc>DesktopModules/40Fingers/Impersonator/Edit.ascx</controlSrc>
-                <supportsPartialRendering>False</supportsPartialRendering>
-                <controlTitle>Change</controlTitle>
-                <controlType>Edit</controlType>
-                <iconFile />
-                <helpUrl />
-              </moduleControl>
-              <moduleControl>
                 <controlKey>Settings</controlKey>
                 <controlSrc>DesktopModules/40Fingers/Impersonator/Settings.ascx</controlSrc>
                 <supportsPartialRendering>True</supportsPartialRendering>

@@ -15,11 +15,13 @@ using FortyFingers.Impersonator.Components;
 
 namespace FortyFingers.Impersonator.Services
 {
+    [DnnAuthorize(StaticRoles = "Administrators")]
     public class ImpersonatorController : DnnApiController
     {
         private readonly ILog _log = LoggerSource.Instance.GetLogger(typeof(ImpersonatorController));
 
         [HttpGet]
+        [ValidateAntiForgeryToken]
         public HttpResponseMessage GetState()
         {
             var cookie = RequireOriginal(out var error);
@@ -36,6 +38,7 @@ namespace FortyFingers.Impersonator.Services
         }
 
         [HttpGet]
+        [ValidateAntiForgeryToken]
         public HttpResponseMessage Search(string q)
         {
             var cookie = RequireOriginal(out var error);
@@ -79,6 +82,7 @@ namespace FortyFingers.Impersonator.Services
         }
 
         [HttpPost]
+        [ValidateAntiForgeryToken]
         public HttpResponseMessage Switch(SwitchRequest request)
         {
             var cookie = RequireOriginal(out var error);

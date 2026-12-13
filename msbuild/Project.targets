@@ -129,6 +129,7 @@
 						          $(MSBuildProjectDirectory)\**\bin\**;
 						          $(MSBuildProjectDirectory)\**\My Project\**;
 						          $(MSBuildProjectDirectory)\Dependencies\**;
+						          $(MSBuildProjectDirectory)\packages\**;
 						          $(MSBuildProjectDirectory)\**\Properties\**;
 						          $(MSBuildProjectDirectory)\*.dnn;
 						          $(MSBuildProjectDirectory)\**\msbuild\**;
