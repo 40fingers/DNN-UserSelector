@@ -21,6 +21,17 @@ namespace FortyFingers.Impersonator.Components
         private static void OnPreRequestHandlerExecute(object sender, EventArgs e)
         {
             var application = (HttpApplication)sender;
+
+            try
+            {
+                if (IsDnnLogoutRequest(application.Request))
+                    InitialViewCookie.ClearIfOriginalUserIsLoggingOut();
+            }
+            catch
+            {
+                // A broken cookie must not take logout down.
+            }
+
             var page = application.Context.Handler as Page;
             if (page == null)
                 return;
@@ -30,6 +41,31 @@ namespace FortyFingers.Impersonator.Components
                 return;
 
             page.PreRender += OnPagePreRender;
+        }
+
+        // DNN has no logout user event. Catch the real logoff endpoints while the
+        // current user is still known. Impersonation SignOut does not use these.
+        private static bool IsDnnLogoutRequest(HttpRequest request)
+        {
+            if (request == null)
+                return false;
+
+            var path = request.Url?.AbsolutePath ?? request.Path ?? string.Empty;
+            var fileName = VirtualPathUtility.GetFileName(path);
+            if (string.Equals(fileName, "Logoff.aspx", StringComparison.OrdinalIgnoreCase))
+                return true;
+
+            var ctl = request.QueryString["ctl"];
+            if (string.Equals(ctl, "Logoff", StringComparison.OrdinalIgnoreCase))
+                return true;
+
+            const string marker = "/ctl/Logoff";
+            var idx = path.IndexOf(marker, StringComparison.OrdinalIgnoreCase);
+            if (idx < 0)
+                return false;
+
+            var after = idx + marker.Length;
+            return after == path.Length || path[after] == '/';
         }
 
         private static void OnPagePreRender(object sender, EventArgs e)

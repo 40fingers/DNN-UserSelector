@@ -1,5 +1,5 @@
 ﻿<dotnetnuke type="Package" version="5.0">
-  <packages><package name="40Fingers.Impersonator" type="Module" version="04.00.00">
+  <packages><package name="40Fingers.Impersonator" type="Module" version="04.01.00">
   <friendlyName>40Fingers Impersonator</friendlyName>
     <description>
       <![CDATA[

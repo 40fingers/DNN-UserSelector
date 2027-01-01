@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web;
 using System.Xml;
+using DotNetNuke.Entities.Portals;
 using DotNetNuke.Entities.Users;
 using FortyFingers.Library;
 
@@ -31,6 +32,62 @@ namespace FortyFingers.Impersonator.Components
         public static InitialViewCookie GetOrCreate(int portalId)
         {
             return new InitialViewCookie(portalId, createIfMissing: true);
+        }
+
+        /// <summary>
+        /// Drops the impersonation cookie when the original user logs out of DNN.
+        /// A logout while impersonating someone else leaves the cookie in place so
+        /// the bar can still switch back.
+        /// </summary>
+        public static void ClearIfOriginalUserIsLoggingOut()
+        {
+            var current = UserController.Instance.GetCurrentUserInfo();
+            if (current == null || current.UserID <= 0)
+                return;
+
+            foreach (var portalId in PortalIdsFromRequest())
+            {
+                var cookie = TryRead(portalId);
+                if (cookie != null && cookie.UserId == current.UserID)
+                    cookie.Delete();
+            }
+        }
+
+        private static IEnumerable<int> PortalIdsFromRequest()
+        {
+            var ids = new HashSet<int>();
+
+            try
+            {
+                var portalSettings = PortalSettings.Current;
+                if (portalSettings != null && portalSettings.PortalId >= 0)
+                    ids.Add(portalSettings.PortalId);
+            }
+            catch
+            {
+                // Logoff.aspx may not have portal settings yet.
+            }
+
+            var context = HttpContext.Current;
+            var cookies = context?.Request?.Cookies;
+            if (cookies?.AllKeys == null)
+                return ids;
+
+            var prefix = Constants.InitialViewCookieName + "-";
+            foreach (var rawKey in cookies.AllKeys)
+            {
+                if (string.IsNullOrEmpty(rawKey))
+                    continue;
+
+                var key = context.Server.UrlDecode(rawKey) ?? rawKey;
+                if (!key.StartsWith(prefix, StringComparison.OrdinalIgnoreCase))
+                    continue;
+
+                if (int.TryParse(key.Substring(prefix.Length), out var portalId))
+                    ids.Add(portalId);
+            }
+
+            return ids;
         }
 
         private InitialViewCookie(int portalId, bool createIfMissing)

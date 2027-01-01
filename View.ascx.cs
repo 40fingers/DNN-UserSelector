@@ -7,7 +7,6 @@ using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 using DotNetNuke;
-using DotNetNuke.Common;
 using DotNetNuke.Common.Utilities;
 using DotNetNuke.Entities.Modules;
 using DotNetNuke.Entities.Modules.Actions;
@@ -176,7 +175,15 @@ namespace FortyFingers.Impersonator
             {
                 if ((dropdown.SelectedValue == Null.NullInteger.ToString() && UserId != Null.NullInteger))
                 {
-                    Response.Redirect(Globals.NavigateURL("LogOff"));
+                    // Sign out without DNN LogOff so this stays an impersonation of
+                    // anonymous and the original user can still switch back.
+                    if (Page.User != null)
+                    {
+                        DataCache.ClearUserCache(this.PortalSettings.PortalId, Context.User.Identity.Name);
+                    }
+
+                    new PortalSecurity().SignOut();
+                    Response.Redirect(Request.RawUrl, true);
                 }
                 else
                 {
